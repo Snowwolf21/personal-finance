@@ -94,7 +94,8 @@ export default function Sidebar() {
       className="hidden z-50 fixed  h-screen w-28 bg-zinc-700 md:flex flex-col gap-8 items-center shadow-xl"
       aria-label="Main navigation"
     >
-      {/* ── Brand Logo Header ────────────────────────────────────────── */}
+     <div className='relative top-14'>
+       {/* ── Brand Logo Header ────────────────────────────────────────── */}
       <div className="group relative flex items-center justify-center">
         <Link href="/overview" aria-label="Personal Finance Home">
           <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-md hover:scale-105 transition-transform">
@@ -111,7 +112,7 @@ export default function Sidebar() {
       </div>
 
       {/* ── Navigation Links ────────────────────────────────────────── */}
-      <nav className="w-full flex-1 flex flex-col items-center">
+      <nav className="w-full flex-1 flex flex-col items-center bg-yellow-300">
         <ul role="list" className="flex flex-col items-center gap-5 w-full">
           {NAV_ITEMS.map((item) => {
             const isActive =
@@ -152,6 +153,7 @@ export default function Sidebar() {
           })}
         </ul>
       </nav>
+     </div>
     </aside>
   );
 }
