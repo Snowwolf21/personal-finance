@@ -1,0 +1,209 @@
+'use client';
+
+import { useEffect, useState, useMemo, Suspense } from 'react';
+import type { SortOption, CategoryFilter, Transaction } from '@/lib/types';
+import { ALL_CATEGORIES, SORT_OPTIONS } from '@/lib/types';
+import { sortTransactions, formatCurrency, formatDate, getAvatarUrl } from '@/lib/utils';
+import { AvatarImage } from '@/components/TransactionItem';
+import Select from '@/components/ui/Select';
+import SearchGuidance from '@/components/ui/SearchGuidance';
+import LoadingSpinner from '@/components/ui/LoadingSpinner';
+import Table from '@/components/ui/Table';
+import { useFinanceStore } from '@/store/useFinanceStore';
+import { useUrlState } from '@/hooks/useUrlState';
+
+const DEFAULT_PAGE_SIZE = 7;
+const MOBILE_PAGE_SIZE = 10;
+
+function TransactionsPageContent() {
+  const { data, loading, initData } = useFinanceStore();
+  const { getParam, setParam, setParams } = useUrlState();
+
+  useEffect(() => {
+    initData();
+  }, [initData]);
+
+  // Read view controls from URL Query State (Pattern 2)
+  const search = getParam('search', '');
+  const sort = getParam('sort', 'latest') as SortOption;
+  const category = getParam('category', 'All Transactions') as CategoryFilter;
+  const page = Number(getParam('page', '1'));
+
+  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setPageSize(window.innerWidth < 768 ? MOBILE_PAGE_SIZE : DEFAULT_PAGE_SIZE);
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const filtered = useMemo(() => {
+    if (!data) return [];
+    let txs = data.transactions;
+    if (search.trim()) {
+      const q = search.toLowerCase();
+      txs = txs.filter(
+        (t) => t.name.toLowerCase().includes(q) || t.category.toLowerCase().includes(q)
+      );
+    }
+    if (category !== 'All Transactions') {
+      txs = txs.filter((t) => t.category === category);
+    }
+    return sortTransactions(txs, sort);
+  }, [data, search, sort, category]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const currentPage = Math.min(page, totalPages);
+  const paginated = filtered.slice(
+    (currentPage - 1) * pageSize,
+    currentPage * pageSize
+  );
+
+  if (loading || !data) return <LoadingSpinner />;
+
+  // Build visible page numbers
+  const pageNumbers: (number | '…')[] = [];
+  if (totalPages <= 5) {
+    for (let i = 1; i <= totalPages; i++) pageNumbers.push(i);
+  } else {
+    pageNumbers.push(1);
+    if (currentPage > 3) pageNumbers.push('…');
+    for (
+      let i = Math.max(2, currentPage - 1);
+      i <= Math.min(totalPages - 1, currentPage + 1);
+      i++
+    ) {
+      pageNumbers.push(i);
+    }
+    if (currentPage < totalPages - 1) pageNumbers.push('…');
+    pageNumbers.push(totalPages);
+  }
+
+  return (
+    <div className="page-container flex flex-col gap-6">
+      <h1 className="page-title mb-0">Transactions</h1>
+
+      <div className="card">
+        {/* Controls */}
+        <div className="relative w-full z-30 flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4 mb-6">
+          {/* Search updates URL */}
+          <SearchGuidance
+            id="tx-search"
+            placeholder="Search transaction"
+            value={search}
+            onChange={(val) => {
+              setParams({ search: val, page: '1' });
+            }}
+            popularSearches={[
+              'Emma Richardson',
+              'Savory Bites',
+              'Dining Out',
+              'Groceries',
+              'General',
+            ]}
+            storageKey="recent_tx_searches"
+            hintText="Filter transactions by recipient, sender, or category name."
+            ariaLabel="Search transactions"
+          />
+
+          <div className="grid grid-cols-2 md:flex gap-3 md:gap-4 md:w-auto">
+            {/* Sort updates URL */}
+            <Select
+              id="tx-sort"
+              label=""
+              value={sort}
+              onChange={(e) => {
+                setParams({ sort: e.target.value, page: '1' });
+              }}
+              options={SORT_OPTIONS}
+            />
+            {/* Category filter updates URL */}
+            <Select
+              id="tx-category"
+              label=""
+              value={category}
+              onChange={(e) => {
+                setParams({ category: e.target.value, page: '1' });
+              }}
+              options={ALL_CATEGORIES.map((c) => ({ value: c, label: c }))}
+            />
+          </div>
+        </div>
+
+        {/* ── Reusable Table Component with Rounded Corners & Row Fractions ───── */}
+        <Table<Transaction>
+          gridTemplateColumns="2fr 1.5fr 1.5fr 1fr"
+          columns={[
+            {
+              key: 'recipient',
+              header: 'Recipient / Sender',
+              cell: (tx) => (
+                <div className="flex items-center gap-4 ml-4">
+                  <AvatarImage src={getAvatarUrl(tx.avatar)} name={tx.name} />
+                  <div className="min-w-0">
+                    <p className="font-bold text-grey-900 truncate">{tx.name}</p>
+                    <p className="md:hidden text-xs text-grey-500 mt-0.5">
+                      {tx.category} • {formatDate(tx.date)}
+                    </p>
+                  </div>
+                </div>
+              ),
+            },
+            {
+              key: 'category',
+              header: 'Category',
+              align: 'right',
+              className: 'hidden md:flex  text-grey-500',
+              cell: (tx) => <span>{tx.category}</span>,
+            },
+            {
+              key: 'date',
+              header: 'Transaction Date',
+              align: 'right',
+              className: 'hidden md:flex text-grey-500',
+              cell: (tx) => <span>{formatDate(tx.date)}</span>,
+            },
+            {
+              key: 'amount',
+              header: 'Amount',
+              align: 'right',
+              className: 'flex',
+              cell: (tx) => {
+                const isPositive = tx.amount >= 0;
+                return (
+                  <span
+                    className={`text-s font-bold ${
+                      isPositive ? 'text-green' : 'text-grey-900'
+                    }`}
+                  >
+                    {isPositive ? '+' : '-'}{formatCurrency(tx.amount)}
+                  </span>
+                );
+              },
+            },
+          ]}
+          data={paginated}
+          keyExtractor={(tx, i) => `${tx.name}-${tx.date}-${i}`}
+          emptyMessage="No transactions found."
+          ariaLabel="Transaction list"
+          currentPage={currentPage}
+          totalPages={totalPages}
+          pageNumbers={pageNumbers}
+          onPageChange={(p) => setParam('page', String(p))}
+          
+        />
+      </div>
+    </div>
+  );
+}
+
+export default function TransactionsPage() {
+  return (
+    <Suspense fallback={<LoadingSpinner />}>
+      <TransactionsPageContent />
+    </Suspense>
+  );
+}

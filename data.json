@@ -1,0 +1,423 @@
+{
+  "balance": {
+    "current": 4836.00,
+    "income": 3814.25,
+    "expenses": 1700.50
+  },
+  "transactions": [
+    {
+      "avatar": "./assets/images/avatars/emma-richardson.jpg",
+      "name": "Emma Richardson",
+      "category": "General",
+      "date": "2024-08-19T14:23:11Z",
+      "amount": 75.50,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/savory-bites-bistro.jpg",
+      "name": "Savory Bites Bistro",
+      "category": "Dining Out",
+      "date": "2024-08-19T09:15:44Z",
+      "amount": -55.50,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/daniel-carter.jpg",
+      "name": "Daniel Carter",
+      "category": "General",
+      "date": "2024-08-18T18:32:09Z",
+      "amount": -42.30,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/sun-park.jpg",
+      "name": "Sun Park",
+      "category": "General",
+      "date": "2024-08-17T11:45:22Z",
+      "amount": 120.00,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/urban-services-hub.jpg",
+      "name": "Urban Services Hub",
+      "category": "General",
+      "date": "2024-08-17T08:09:55Z",
+      "amount": -65.00,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/liam-hughes.jpg",
+      "name": "Liam Hughes",
+      "category": "Groceries",
+      "date": "2024-08-15T16:55:38Z",
+      "amount": 65.75,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/lily-ramirez.jpg",
+      "name": "Lily Ramirez",
+      "category": "General",
+      "date": "2024-08-14T12:00:17Z",
+      "amount": 50.00,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/ethan-clark.jpg",
+      "name": "Ethan Clark",
+      "category": "Dining Out",
+      "date": "2024-08-13T19:44:01Z",
+      "amount": -32.50,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/james-thompson.jpg",
+      "name": "James Thompson",
+      "category": "Entertainment",
+      "date": "2024-08-11T20:05:44Z",
+      "amount": -5.00,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/rina-sato.jpg",
+      "name": "Rina Sato",
+      "category": "General",
+      "date": "2024-08-11T10:12:33Z",
+      "amount": 9.00,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/serenity-spa-and-wellness.jpg",
+      "name": "Serenity Spa & Wellness",
+      "category": "Personal Care",
+      "date": "2024-08-09T11:22:17Z",
+      "amount": -30.00,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/mark-edwards.jpg",
+      "name": "Mark Edwards",
+      "category": "Entertainment",
+      "date": "2024-08-08T17:45:58Z",
+      "amount": -5.00,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/yuki-tanaka.jpg",
+      "name": "Yuki Tanaka",
+      "category": "General",
+      "date": "2024-08-07T09:30:00Z",
+      "amount": 195.00,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/piper-rose.jpg",
+      "name": "Piper Rose",
+      "category": "Dining Out",
+      "date": "2024-08-06T12:15:28Z",
+      "amount": -45.00,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/sofia-chen.jpg",
+      "name": "Sofia Chen",
+      "category": "General",
+      "date": "2024-08-05T14:00:00Z",
+      "amount": 75.00,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/elevate-education.jpg",
+      "name": "Elevate Education",
+      "category": "Education",
+      "date": "2024-08-04T08:00:00Z",
+      "amount": -50.00,
+      "recurring": true
+    },
+    {
+      "avatar": "./assets/images/avatars/mason-martinez.jpg",
+      "name": "Mason Martinez",
+      "category": "General",
+      "date": "2024-08-03T13:55:22Z",
+      "amount": 30.00,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/the-corner-diner.jpg",
+      "name": "The Corner Diner",
+      "category": "Dining Out",
+      "date": "2024-08-02T18:35:10Z",
+      "amount": -28.75,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/james-thompson.jpg",
+      "name": "James Thompson",
+      "category": "Entertainment",
+      "date": "2024-08-02T21:00:00Z",
+      "amount": -5.00,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/swift-ride-share.jpg",
+      "name": "Swift Ride Share",
+      "category": "Transportation",
+      "date": "2024-08-02T07:45:00Z",
+      "amount": -15.50,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/aisha-patel.jpg",
+      "name": "Aisha Patel",
+      "category": "General",
+      "date": "2024-08-01T15:10:44Z",
+      "amount": 120.00,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/pixel-palace.jpg",
+      "name": "Pixel Palace",
+      "category": "Entertainment",
+      "date": "2024-08-01T10:30:00Z",
+      "amount": -10.00,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/green-plate-eatery.jpg",
+      "name": "Green Plate Eatery",
+      "category": "Dining Out",
+      "date": "2024-07-31T13:20:09Z",
+      "amount": -45.00,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/ella-phillips.jpg",
+      "name": "Ella Phillips",
+      "category": "Personal Care",
+      "date": "2024-07-30T11:00:00Z",
+      "amount": -35.00,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/technova-hardware.jpg",
+      "name": "TechNova Hardware",
+      "category": "Shopping",
+      "date": "2024-07-29T14:50:00Z",
+      "amount": -85.00,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/daniel-carter.jpg",
+      "name": "Daniel Carter",
+      "category": "General",
+      "date": "2024-07-28T09:30:00Z",
+      "amount": -42.30,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/emma-richardson.jpg",
+      "name": "Emma Richardson",
+      "category": "General",
+      "date": "2024-07-25T16:00:00Z",
+      "amount": 75.50,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/fresh-harvest-market.jpg",
+      "name": "Fresh Harvest Market",
+      "category": "Groceries",
+      "date": "2024-07-24T10:05:33Z",
+      "amount": -78.25,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/spark-electric-solutions.jpg",
+      "name": "Spark Electric Solutions",
+      "category": "Bills",
+      "date": "2024-07-23T08:00:00Z",
+      "amount": -100.00,
+      "recurring": true
+    },
+    {
+      "avatar": "./assets/images/avatars/rina-sato.jpg",
+      "name": "Rina Sato",
+      "category": "General",
+      "date": "2024-07-22T17:15:00Z",
+      "amount": 9.00,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/harper-living.jpg",
+      "name": "Harper Living",
+      "category": "Shopping",
+      "date": "2024-07-21T11:00:00Z",
+      "amount": -35.00,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/savory-bites-bistro.jpg",
+      "name": "Savory Bites Bistro",
+      "category": "Dining Out",
+      "date": "2024-07-19T19:30:22Z",
+      "amount": -55.50,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/just-finance.jpg",
+      "name": "Just Finance",
+      "category": "Bills",
+      "date": "2024-07-14T08:00:00Z",
+      "amount": -75.00,
+      "recurring": true
+    },
+    {
+      "avatar": "./assets/images/avatars/aqua-flow-utilities.jpg",
+      "name": "Aqua Flow Utilities",
+      "category": "Bills",
+      "date": "2024-07-14T08:00:00Z",
+      "amount": -100.00,
+      "recurring": true
+    },
+    {
+      "avatar": "./assets/images/avatars/liam-hughes.jpg",
+      "name": "Liam Hughes",
+      "category": "Groceries",
+      "date": "2024-07-12T16:45:00Z",
+      "amount": 65.75,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/elevate-education.jpg",
+      "name": "Elevate Education",
+      "category": "Education",
+      "date": "2024-07-04T08:00:00Z",
+      "amount": -50.00,
+      "recurring": true
+    },
+    {
+      "avatar": "./assets/images/avatars/sun-park.jpg",
+      "name": "Sun Park",
+      "category": "General",
+      "date": "2024-07-01T10:00:00Z",
+      "amount": 120.00,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/yuki-tanaka.jpg",
+      "name": "Yuki Tanaka",
+      "category": "General",
+      "date": "2024-06-28T14:00:00Z",
+      "amount": 195.00,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/serenity-spa-and-wellness.jpg",
+      "name": "Serenity Spa & Wellness",
+      "category": "Personal Care",
+      "date": "2024-06-20T09:00:00Z",
+      "amount": -30.00,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/urban-services-hub.jpg",
+      "name": "Urban Services Hub",
+      "category": "General",
+      "date": "2024-06-17T08:30:00Z",
+      "amount": -65.00,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/mason-martinez.jpg",
+      "name": "Mason Martinez",
+      "category": "General",
+      "date": "2024-06-14T11:00:00Z",
+      "amount": 30.00,
+      "recurring": false
+    },
+    {
+      "avatar": "./assets/images/avatars/spark-electric-solutions.jpg",
+      "name": "Spark Electric Solutions",
+      "category": "Bills",
+      "date": "2024-06-23T08:00:00Z",
+      "amount": -100.00,
+      "recurring": true
+    },
+    {
+      "avatar": "./assets/images/avatars/just-finance.jpg",
+      "name": "Just Finance",
+      "category": "Bills",
+      "date": "2024-06-14T08:00:00Z",
+      "amount": -75.00,
+      "recurring": true
+    },
+    {
+      "avatar": "./assets/images/avatars/aqua-flow-utilities.jpg",
+      "name": "Aqua Flow Utilities",
+      "category": "Bills",
+      "date": "2024-06-14T08:00:00Z",
+      "amount": -100.00,
+      "recurring": true
+    },
+    {
+      "avatar": "./assets/images/avatars/elevate-education.jpg",
+      "name": "Elevate Education",
+      "category": "Education",
+      "date": "2024-06-04T08:00:00Z",
+      "amount": -50.00,
+      "recurring": true
+    }
+  ],
+  "budgets": [
+    {
+      "category": "Entertainment",
+      "maximum": 50.00,
+      "theme": "#277C78"
+    },
+    {
+      "category": "Bills",
+      "maximum": 750.00,
+      "theme": "#82C9D7"
+    },
+    {
+      "category": "Dining Out",
+      "maximum": 75.00,
+      "theme": "#F2CDAC"
+    },
+    {
+      "category": "Personal Care",
+      "maximum": 100.00,
+      "theme": "#626070"
+    }
+  ],
+  "pots": [
+    {
+      "name": "Savings",
+      "target": 2000.00,
+      "total": 159.00,
+      "theme": "#277C78"
+    },
+    {
+      "name": "Concert Ticket",
+      "target": 150.00,
+      "total": 110.00,
+      "theme": "#626070"
+    },
+    {
+      "name": "Gift",
+      "target": 150.00,
+      "total": 110.00,
+      "theme": "#82C9D7"
+    },
+    {
+      "name": "New Laptop",
+      "target": 1000.00,
+      "total": 10.00,
+      "theme": "#F2CDAC"
+    },
+    {
+      "name": "Holiday",
+      "target": 1440.00,
+      "total": 531.00,
+      "theme": "#F2CDAC"
+    }
+  ]
+}
