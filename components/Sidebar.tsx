@@ -97,7 +97,7 @@ export default function Sidebar({ expanded, onToggle }: SidebarProps) {
 
   return (
     <aside
-      className={`hidden z-50 fixed bg-zinc-700 md:block h-screen transition-all duration-300 px-2 ${
+      className={`hidden z-50 fixed bg-zinc-700 md:block h-screen transition-all duration-300  ${
         expanded ? 'w-56 lg:w-64' : 'w-14 lg:w-sidebar-collapsed'
       }`}
       aria-label="Main navigation"
@@ -105,7 +105,7 @@ export default function Sidebar({ expanded, onToggle }: SidebarProps) {
       {/* ── Brand Logo Header ────────────────────────────────────────── */}
       <div
         className={`z-10 w-full flex items-center gap-3.5 absolute transition-all ${
-          expanded ? 'px-5 lg:px-8 py-8 mb-4 justify-start top-12 left-0' : 'py-8 px-0 justify-center top-16'
+          expanded ? 'px-5 lg:px-8 py-8 mb-4 justify-start top-12 left-2' : 'py-8 px-0 justify-center top-16'
         }`}
       >
         <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center shrink-0 shadow-md">
@@ -119,8 +119,8 @@ export default function Sidebar({ expanded, onToggle }: SidebarProps) {
       </div>
 
       {/* ── Navigation Links ────────────────────────────────────────── */}
-      <nav className={`w-full flex-1 absolute ${expanded ? 'top-28 left-0 px-3 lg:px-4' : 'top-32 left-0 px-1.5'}`}>
-        <ul role="list" className="flex flex-col gap-4">
+      <nav className={`w-full flex-1 absolute ${expanded ? 'top-28 left-2 px-3 lg:px-4' : 'top-32 left-0 px-1.5'}`}>
+        <ul role="list" className={`flex flex-col gap-4 ${expanded ? 'w-[90%]' : 'w-full'}`}>
           {NAV_ITEMS.map((item) => {
             const isActive =
               pathname === item.href ||
