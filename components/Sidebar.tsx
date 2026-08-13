@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LuPanelLeftClose, LuPanelLeftOpen } from 'react-icons/lu';
 
 const NAV_ITEMS = [
   {
@@ -87,94 +86,72 @@ const NAV_ITEMS = [
   },
 ];
 
-interface SidebarProps {
-  expanded: boolean;
-  onToggle: () => void;
-}
-
-export default function Sidebar({ expanded, onToggle }: SidebarProps) {
+export default function Sidebar() {
   const pathname = usePathname();
 
   return (
     <aside
-      className={`hidden z-50 fixed bg-zinc-700 md:block h-screen transition-all duration-300  ${
-        expanded ? 'w-56 lg:w-64' : 'w-14 lg:w-sidebar-collapsed'
-      }`}
+      className="hidden z-50 fixed  h-screen w-28 bg-zinc-700 md:flex flex-col gap-8 items-center shadow-xl"
       aria-label="Main navigation"
     >
       {/* ── Brand Logo Header ────────────────────────────────────────── */}
-      <div
-        className={`z-10 w-full flex items-center gap-3.5 absolute transition-all ${
-          expanded ? 'px-5 lg:px-8 py-8 mb-4 justify-start top-12 left-2' : 'py-8 px-0 justify-center top-16'
-        }`}
-      >
-        <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center shrink-0 shadow-md">
-          <span className="text-grey-900 font-extrabold text-base leading-none">$</span>
-        </div>
-        {expanded && (
-          <span className="text-2xl font-bold text-white tracking-tight">
-            finance
-          </span>
-        )}
+      <div className="group relative flex items-center justify-center">
+        <Link href="/overview" aria-label="Personal Finance Home">
+          <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-md hover:scale-105 transition-transform">
+            <span className="text-grey-900 font-extrabold text-xl leading-none">$</span>
+          </div>
+        </Link>
+        <span
+          role="tooltip"
+          className="absolute left-full top-1/2 -translate-y-1/2 ml-3 px-3 py-1.5 bg-grey-900 text-white text-xs font-bold rounded-lg shadow-xl whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 z-50 border border-white/10"
+        >
+          Finance Dashboard
+          <span className="absolute right-full top-1/2 -translate-y-1/2 border-4 border-transparent border-r-grey-900" />
+        </span>
       </div>
 
       {/* ── Navigation Links ────────────────────────────────────────── */}
-      <nav className={`w-full flex-1 absolute ${expanded ? 'top-28 left-2 px-3 lg:px-4' : 'top-32 left-0 px-1.5'}`}>
-        <ul role="list" className={`flex flex-col gap-4 ${expanded ? 'w-[90%]' : 'w-full'}`}>
+      <nav className="w-full flex-1 flex flex-col items-center">
+        <ul role="list" className="flex flex-col items-center gap-5 w-full">
           {NAV_ITEMS.map((item) => {
             const isActive =
               pathname === item.href ||
               (item.href === '/overview' && pathname === '/');
+            const tooltipId = `tooltip-${item.href.replace('/', '')}`;
+
             return (
-              <li key={item.href} className="">
+              <li key={item.href} className="relative flex justify-center w-full">
                 <Link
                   href={item.href}
-                  className={`relative flex items-center gap-3.5 font-bold whitespace-nowrap py-4 transition-all duration-200 rounded-r-lg ${
-                    expanded
-                      ? 'h-10 px-4 lg:px-6'
-                      : 'h-10 py-4 justify-center'
-                  } ${
+                  aria-label={item.label}
+                  aria-describedby={tooltipId}
+                  title={item.label}
+                  className={`group relative flex items-center justify-center w-12 h-12 rounded-xl transition-all duration-200 ${
                     isActive
-                      ? 'text-grey-900 bg-beige-100 shadow-sm before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1.5 before:bg-green before:rounded-r'
+                      ? 'text-white bg-green shadow-md before:absolute before:left-0 before:top-2 before:bottom-2 before:w-1 before:bg-white before:rounded-r'
                       : 'text-grey-300 hover:text-white hover:bg-white/10'
                   }`}
                   aria-current={isActive ? 'page' : undefined}
                 >
-                  <span className="shrink-0 flex items-center justify-center w-7 h-7">
+                  <span className="shrink-0 flex items-center justify-center w-6 h-6">
                     {item.icon}
                   </span>
-                  {expanded && (
-                    <span className="flex-1 overflow-hidden text-base text-ellipsis">
-                      {item.label}
-                    </span>
-                  )}
-                  {!expanded && <span className="sr-only">{item.label}</span>}
+
+                  {/* ARIA Hover Tooltip */}
+                  <span
+                    id={tooltipId}
+                    role="tooltip"
+                    className="absolute left-full top-1/2 -translate-y-1/2 ml-3.5 px-3.5 py-1.5 bg-grey-900 text-white text-xs font-semibold rounded-lg shadow-xl whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 z-50 flex items-center border border-white/10"
+                  >
+                    {item.label}
+                    <span className="absolute right-full top-1/2 -translate-y-1/2 border-4 border-transparent border-r-grey-900" />
+                  </span>
                 </Link>
               </li>
             );
           })}
         </ul>
       </nav>
-
-      {/* ── Footer / Minimize Toggle Button ───────────────────────────── */}
-      <div className={`w-full transition-all absolute top-100 ${expanded ? 'p-3 lg:p-4 left-0' : 'py-6 px-0 left-0'}`}>
-        <button
-          className={`flex items-center gap-3.5 text-sm font-bold text-grey-300 hover:text-white transition-all duration-200 rounded-xl hover:bg-white/10 ${
-            expanded ? 'w-full py-3.5 px-3 lg:px-4 justify-start' : 'w-full py-3.5 px-0 justify-center'
-          }`}
-          onClick={onToggle}
-          aria-label={expanded ? 'Minimize menu' : 'Expand menu'}
-        >
-          {expanded ? (
-            <>
-              <LuPanelLeftClose className="shrink-0" size={24} />
-              <span>Minimize Menu</span>
-            </>
-          ) : (
-            <LuPanelLeftOpen className="shrink-0" size={24} />
-          )}
-        </button>
-      </div>
     </aside>
   );
 }
