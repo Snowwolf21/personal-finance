@@ -94,7 +94,7 @@ export default function Sidebar() {
       className="hidden z-50 fixed  h-screen w-28 bg-zinc-700 md:flex flex-col gap-8 items-center shadow-xl"
       aria-label="Main navigation"
     >
-     <div className='relative top-14'>
+     <div className='relative top-14 flex flex-col gap-6'>
        {/* ── Brand Logo Header ────────────────────────────────────────── */}
       <div className="group relative flex items-center justify-center">
         <Link href="/overview" aria-label="Personal Finance Home">
@@ -104,15 +104,15 @@ export default function Sidebar() {
         </Link>
         <span
           role="tooltip"
-          className="absolute left-full top-1/2 -translate-y-1/2 ml-3 px-3 py-1.5 bg-grey-900 text-white text-xs font-bold rounded-lg shadow-xl whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 z-50 border border-white/10"
+          className="absolute left-full top-1/2 -translate-y-1/2 ml-3 p-2 bg-gray-800 text-white text-sm font-medium rounded-lg shadow-xl whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 z-50 border border-white/10"
         >
-          Finance Dashboard
+          Finance Dashboard 
           <span className="absolute right-full top-1/2 -translate-y-1/2 border-4 border-transparent border-r-grey-900" />
         </span>
       </div>
 
       {/* ── Navigation Links ────────────────────────────────────────── */}
-      <nav className="w-full flex-1 flex flex-col items-center bg-yellow-300">
+      <nav className="w-full flex-1 flex flex-col items-center">
         <ul role="list" className="flex flex-col items-center gap-5 w-full">
           {NAV_ITEMS.map((item) => {
             const isActive =
@@ -129,7 +129,7 @@ export default function Sidebar() {
                   title={item.label}
                   className={`group relative flex items-center justify-center w-12 h-12 rounded-xl transition-all duration-200 ${
                     isActive
-                      ? 'text-white bg-green shadow-md before:absolute before:left-0 before:top-2 before:bottom-2 before:w-1 before:bg-white before:rounded-r'
+                      ? 'text-white bg-grey-300 shadow-md before:absolute before:left-0 before:top-2 before:bottom-2 before:w-1 before:bg-white before:rounded-r'
                       : 'text-grey-300 hover:text-white hover:bg-white/10'
                   }`}
                   aria-current={isActive ? 'page' : undefined}
@@ -142,7 +142,7 @@ export default function Sidebar() {
                   <span
                     id={tooltipId}
                     role="tooltip"
-                    className="absolute left-full top-1/2 -translate-y-1/2 ml-3.5 px-3.5 py-1.5 bg-grey-900 text-white text-xs font-semibold rounded-lg shadow-xl whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 z-50 flex items-center border border-white/10"
+                    className="absolute left-full top-1/2 -translate-y-1/2 ml-3.5 px-3.5 py-1.5 bg-grey-900 text-white text-sm font-semibold rounded-lg shadow-xl whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 z-50 flex items-center border border-white/10"
                   >
                     {item.label}
                     <span className="absolute right-full top-1/2 -translate-y-1/2 border-4 border-transparent border-r-grey-900" />
