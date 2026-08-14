@@ -59,21 +59,38 @@ export default function OverviewPage() {
   const dueSoonTotal = dueSoonBills.reduce((s, b) => s + Math.abs(b.amount), 0);
 
   return (
-    <div className="page-container flex flex-col gap-6">
+    <div className="w-full flex flex-col gap-6">
       <h1 className="page-title mb-0">Overview</h1>
 
       {/* ── Balance cards ─────────────────────────────────────────────── */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6" aria-label="Account summary">
-        <div className="card-dark">
-          <p className="text-sm font-medium text-white/80 mb-3">Current Balance</p>
+        <div className="card-dark relative overflow-hidden">
+          <div className="flex items-center justify-between mb-3">
+            <p className="text-sm font-medium text-white/80">Current Balance</p>
+            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/20 text-white border border-white/20">
+              Active
+            </span>
+          </div>
           <p className="text-base md:text-xl font-bold text-white">{formatCurrency(balance.current)}</p>
         </div>
-        <div className="card">
-          <p className="text-sm font-medium text-grey-500 mb-3">Income</p>
+
+        <div className="card relative overflow-hidden border-l-4 border-l-green">
+          <div className="flex items-center justify-between mb-3">
+            <p className="text-sm font-medium text-grey-500">Income</p>
+            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-green/10 text-green">
+              +4.8%
+            </span>
+          </div>
           <p className="text-base md:text-xl font-bold text-grey-900">{formatCurrency(balance.income)}</p>
         </div>
-        <div className="card">
-          <p className="text-sm font-medium text-grey-500 mb-3">Expenses</p>
+
+        <div className="card relative overflow-hidden border-l-4 border-l-red">
+          <div className="flex items-center justify-between mb-3">
+            <p className="text-sm font-medium text-grey-500">Expenses</p>
+            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-red/10 text-red">
+              -1.2%
+            </span>
+          </div>
           <p className="text-base md:text-xl font-bold text-grey-900">{formatCurrency(balance.expenses)}</p>
         </div>
       </section>

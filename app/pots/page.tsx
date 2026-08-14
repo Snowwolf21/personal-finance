@@ -171,7 +171,7 @@ export default function PotsPage() {
     : 0;
 
   return (
-    <div className="page-container flex flex-col gap-6">
+    <div className="w-full flex flex-col gap-6">
       <div className="flex items-center justify-between mb-6">
         <h1 className="page-title" style={{ marginBottom: 0 }}>Pots</h1>
         <button id="add-pot-btn" className="btn btn-primary" onClick={openAdd}>

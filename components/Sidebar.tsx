@@ -91,7 +91,7 @@ export default function Sidebar() {
 
   return (
     <aside
-      className="hidden z-50 fixed  h-screen w-28 bg-zinc-700 md:flex flex-col gap-8 items-center shadow-xl"
+      className="hidden z-50 fixed  h-screen w-20 lg:w-28 bg-zinc-700 md:flex flex-col gap-8 items-center shadow-xl"
       aria-label="Main navigation"
     >
      <div className='relative top-14 flex flex-col gap-6'>
@@ -129,7 +129,7 @@ export default function Sidebar() {
                   title={item.label}
                   className={`group relative flex items-center justify-center w-12 h-12 rounded-xl transition-all duration-200 ${
                     isActive
-                      ? 'text-white bg-grey-300 shadow-md before:absolute before:left-0 before:top-2 before:bottom-2 before:w-1 before:bg-white before:rounded-r'
+                      ? 'text-white bg-green shadow-md shadow-green/20 before:absolute before:left-0 before:top-2 before:bottom-2 before:w-1 before:bg-white before:rounded-r'
                       : 'text-grey-300 hover:text-white hover:bg-white/10'
                   }`}
                   aria-current={isActive ? 'page' : undefined}

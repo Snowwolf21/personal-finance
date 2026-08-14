@@ -83,12 +83,12 @@ function TransactionsPageContent() {
   }
 
   return (
-    <div className="page-container flex flex-col gap-6">
+    <div className="w-full flex flex-col gap-6">
       <h1 className="page-title mb-0">Transactions</h1>
 
       <div className="card">
         {/* Controls */}
-        <div className="relative w-full z-30 flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4 mb-6">
+        <div className="relative w-full z-30 flex flex-col md:flex-row gap-4 mb-6">
           {/* Search updates URL */}
           <SearchGuidance
             id="tx-search"

@@ -166,7 +166,7 @@ function RecurringBillsContent() {
   const totalBillsAmount = bills.reduce((s, b) => s + Math.abs(b.amount), 0);
 
   return (
-    <div className="page-container flex flex-col gap-6">
+    <div className="w-full flex flex-col gap-6">
       <h1 className="page-title mb-0">Recurring Bills</h1>
 
       <div className="flex flex-col lg:flex-row gap-6 items-start justify-center">

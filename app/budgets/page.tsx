@@ -132,7 +132,7 @@ export default function BudgetsPage() {
       : BUDGET_CATEGORIES.filter((c) => !usedCategories.includes(c));
 
   return (
-    <div className="page-container flex flex-col gap-6">
+    <div className="w-full flex flex-col gap-6">
       <div className="flex items-center justify-between mb-6">
         <h1 className="page-title" style={{ marginBottom: 0 }}>Budgets</h1>
         <button id="add-budget-btn" type="button" className="btn btn-primary" onClick={openAdd}>
