@@ -214,7 +214,7 @@ function RecurringBillsContent() {
         {/* ── Main Bills list card ───────────────────────────────────────── */}
         <div className="card flex-1 min-w-0 w-full">
           {/* Controls */}
-          <div className="relative w-full z-30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div className="relative w-full z-30 flex flex-col md:flex-row md:items-center justify-between gap-4 py-4">
             <div className="w-full sm:w-1/2">
               <SearchGuidance
                 id="bills-search"

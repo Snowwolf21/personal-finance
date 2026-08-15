@@ -88,7 +88,7 @@ function TransactionsPageContent() {
 
       <div className="card ">
         {/* Controls */}
-        <div className="relative w-full z-30 flex flex-col justify-between md:flex-row md:items-center md:justify-between gap-4 mb-8">
+        <div className="relative w-full z-30 flex flex-col justify-between md:flex-row md:items-center md:justify-between gap-4 mb-4">
           {/* Search updates URL */}
           <div className="w-full md:w-1/2">
             <SearchGuidance
@@ -111,7 +111,7 @@ function TransactionsPageContent() {
             />
           </div>
 
-          <div className="flex flex-row  justify-center gap-4  shrink-0">
+          <div className="flex flex-row justify-center gap-4 shrink-0">
             {/* Sort updates URL */}
             <Select
               id="tx-sort"
