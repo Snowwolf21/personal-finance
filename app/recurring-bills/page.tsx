@@ -214,7 +214,7 @@ function RecurringBillsContent() {
         {/* ── Main Bills list card ───────────────────────────────────────── */}
         <div className="card flex-1 min-w-0 w-full">
           {/* Controls */}
-          <div className="relative w-full z-30 flex flex-col md:flex-row md:items-center justify-between gap-4 py-4">
+          <div className="relative w-full z-30 flex items-center gap-4 py-4">
             <div className="w-full sm:w-1/2">
               <SearchGuidance
                 id="bills-search"
@@ -232,7 +232,7 @@ function RecurringBillsContent() {
                 ariaLabel="Search recurring bills"
               />
             </div>
-            <div className="flex flex-row gap-3 shrink-0">
+            <div className="shrink-0">
               <Select
                 id="bills-sort"
                 label=""
