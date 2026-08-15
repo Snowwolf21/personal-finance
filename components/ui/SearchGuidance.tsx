@@ -140,7 +140,7 @@ export default function SearchGuidance({
   };
 
   return (
-    <div className="relative flex-1 w-full md:w-1/2" ref={containerRef}>
+    <div className="relative w-full" ref={containerRef}>
       <div className="relative flex items-center w-full">
         {/* Search Magnifying Glass Icon */}
         <span
@@ -167,7 +167,7 @@ export default function SearchGuidance({
           onChange={(e) => setInputValue(e.target.value)}
           onFocus={() => setIsOpen(true)}
           onKeyDown={handleKeyDown}
-          className="form-input w-full  pl-10 pr-9 py-2.5 rounded-lg border border-beige-500 bg-white text-s text-grey-900 outline-none transition-colors focus:border-grey-900"
+          className="form-input w-full pl-10 pr-9 py-2.5 rounded-lg border border-beige-500 bg-white text-s text-grey-900 outline-none transition-colors focus:border-grey-900"
           aria-label={ariaLabel}
           aria-controls={`${id}-guidance`}
           autoComplete="off"

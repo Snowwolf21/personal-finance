@@ -83,33 +83,35 @@ function TransactionsPageContent() {
   }
 
   return (
-    <div className="w-full flex flex-col gap-6">
+    <div className="w-full flex flex-col gap-6  ">
       <h1 className="page-title mb-0">Transactions</h1>
 
-      <div className="card">
+      <div className="card ">
         {/* Controls */}
-        <div className="relative w-full z-30 flex flex-col md:flex-row gap-4 mb-6">
+        <div className="relative w-full z-30 flex flex-col justify-between md:flex-row md:items-center md:justify-between gap-4 mb-8">
           {/* Search updates URL */}
-          <SearchGuidance
-            id="tx-search"
-            placeholder="Search transaction"
-            value={search}
-            onChange={(val) => {
-              setParams({ search: val, page: '1' });
-            }}
-            popularSearches={[
-              'Emma Richardson',
-              'Savory Bites',
-              'Dining Out',
-              'Groceries',
-              'General',
-            ]}
-            storageKey="recent_tx_searches"
-            hintText="Filter transactions by recipient, sender, or category name."
-            ariaLabel="Search transactions"
-          />
+          <div className="w-full md:w-1/2">
+            <SearchGuidance
+              id="tx-search"
+              placeholder="Search transaction"
+              value={search}
+              onChange={(val) => {
+                setParams({ search: val, page: '1' });
+              }}
+              popularSearches={[
+                'Emma Richardson',
+                'Savory Bites',
+                'Dining Out',
+                'Groceries',
+                'General',
+              ]}
+              storageKey="recent_tx_searches"
+              hintText="Filter transactions by recipient, sender, or category name."
+              ariaLabel="Search transactions"
+            />
+          </div>
 
-          <div className="grid grid-cols-2 md:flex gap-3 md:gap-4 md:w-auto">
+          <div className="flex flex-row  justify-center gap-4  shrink-0">
             {/* Sort updates URL */}
             <Select
               id="tx-sort"

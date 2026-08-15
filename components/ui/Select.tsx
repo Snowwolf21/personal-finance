@@ -19,16 +19,16 @@ export default function Select({
   ...props
 }: SelectProps) {
   return (
-    <div className="flex flex-col gap-0 ">
+    <div className="flex flex-col">
       {label && (
         <label htmlFor={id} className="form-label">
           {label}
         </label>
       )}
-      <div className="relative">
+      <div className="relative w-full">
         <select
           id={id}
-          className={`form-input appearance-none cursor-pointer focus:border-grey-900 ${className}`}
+          className={`form-input w-full  border-beige-500 appearance-none cursor-pointer text-xs sm:text-s py-2.5 px-3 pr-8 truncate focus:border-grey-900 ${className}`}
           {...props}
         >
           {options.map((opt) => (

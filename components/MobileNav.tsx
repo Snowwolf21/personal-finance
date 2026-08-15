@@ -56,19 +56,19 @@ export default function MobileNav() {
 
   return (
     <nav
-      className="md:hidden fixed bottom-0 left-0 right-0 bg-grey-900 z-100 rounded-t-xl h-[64px]"
+      className="md:hidden fixed bottom-0 left-0 right-0 bg-grey-900 z-100 rounded-t-xl h-17"
       aria-label="Mobile navigation"
     >
-      <ul role="list" className="flex h-full items-end">
+      <ul role="list" className="flex h-full items-center">
         {NAV_ITEMS.map((item) => {
           const isActive =
             pathname === item.href ||
             (item.href === '/overview' && pathname === '/');
           return (
-            <li key={item.href} className="flex-1">
+            <li key={item.href} className="flex-1 ">
               <Link
                 href={item.href}
-                className={`flex flex-col items-center justify-end gap-1 py-3 px-2 rounded-t-lg transition-colors ${
+                className={`flex flex-col items-center justify-center gap-1 rounded-t-lg transition-colors ${
                   isActive
                     ? 'bg-beige-100 text-grey-900 border-t-3 border-green'
                     : 'text-grey-300 hover:text-white'
