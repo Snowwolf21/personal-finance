@@ -6,7 +6,6 @@ import type { SortOption, Transaction } from '@/lib/types';
 import { SORT_OPTIONS } from '@/lib/types';
 import {
   formatCurrency,
-  formatShortDate,
   getRecurringBills,
   getLatestTransactionDate,
   isRecurringPaid,
@@ -57,20 +56,15 @@ function RecurringBillsContent() {
     {
       key: 'billTitle',
       header: 'Bill Title',
+      align: 'center',
+      headerClassName: 'text-xs md:text-md text-bold', 
+     
       cell: (bill) => {
-        const day = getDayOfMonth(bill.date);
-        const suffix =
-          day === 1 || day === 21 || day === 31
-            ? 'st'
-            : day === 2 || day === 22
-            ? 'nd'
-            : day === 3 || day === 23
-            ? 'rd'
-            : 'th';
+       
 
         return (
           <div className="flex items-center gap-3.5 min-w-0">
-            <div className="w-10 h-10 rounded-full overflow-hidden shrink-0 bg-grey-100">
+            <div className="w-8 h-8 md:w-10 md:h-10 rounded-full overflow-hidden shrink-0 bg-grey-100">
               <Image
                 src={getAvatarUrl(bill.avatar)}
                 alt={bill.name}
@@ -80,18 +74,18 @@ function RecurringBillsContent() {
               />
             </div>
               <div className="min-w-0">
-                <p className="text-s text-bold">{bill.name}</p>
+                <p className="text-xs md:text-md text-bold">{bill.name}</p>
               </div>
           </div>
-        );
+        );  
       },
     },
     {
       key: 'dueDate',
       header: 'Monthly Date',
-      align: 'right',
+      align: 'center',
       className: 'flex items-center',
-      headerClassName: 'hidden md:block',
+      headerClassName: 'text-xs md:text-md text-bold', 
       cell: (bill) => {
         const day = getDayOfMonth(bill.date);
         const suffix =
@@ -113,15 +107,16 @@ function RecurringBillsContent() {
     {
       key: 'amount',
       header: 'Amount',
-      align: 'right',
+      headerClassName: 'text-xs md:text-m text-bold',
+      align: 'center',
       cell: (bill) => {
         const paid = isRecurringPaid(bill.date, latestDate);
         const soon = !paid && isDueSoon(bill.date, latestDate);
 
         return (
-          <div className="flex flex-col items-end gap-1 text-right shrink-0 pr-4">
+          <div className="flex flex-col md:flex-row items-end gap-1 text-right shrink-0 pr-4">
             <p
-              className="text-s text-bold"
+              className="text-xs md:text-sm text-bold"
               style={{ color: soon ? 'var(--red)' : 'var(--grey-900)' }}
             >
               {formatCurrency(bill.amount)}
@@ -250,6 +245,7 @@ function RecurringBillsContent() {
             ariaLabel="Recurring bills list"
             gridTemplateColumns="1.5fr 1.5fr 1.5fr"
             tabletGridTemplateColumns="2fr 1.5fr 1.5fr"
+            mobileGridTemplateColumns="2fr 1.5fr 1.5fr"
           />
         </div>
       </div>

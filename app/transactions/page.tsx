@@ -164,7 +164,7 @@ function TransactionsPageContent() {
                   {/* Circular avatar (or coloured initials if image fails) */}
                   <AvatarImage src={getAvatarUrl(tx.avatar)} name={tx.name} />
                   <div className="min-w-0">
-                    <p className="font-bold text-grey-900 truncate">{tx.name}</p>
+                    <p className="text-sm md:text-s font-medium md:font-semibold text-grey-900 truncate">{tx.name}</p>
                   </div>
                 </div>
               ),
@@ -217,7 +217,7 @@ function TransactionsPageContent() {
                 const isPositive = tx.amount >= 0;
                 return (
                   <span
-                    className={`text-s font-bold ${
+                    className={`text-xs md:text-s font-bold ${
                       isPositive ? 'text-green' : 'text-grey-900'
                     }`}
                   >
