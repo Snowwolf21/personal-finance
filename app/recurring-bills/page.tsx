@@ -6,6 +6,7 @@ import type { SortOption, Transaction } from '@/lib/types';
 import { SORT_OPTIONS } from '@/lib/types';
 import {
   formatCurrency,
+  formatShortDate,
   getRecurringBills,
   getLatestTransactionDate,
   isRecurringPaid,
@@ -78,12 +79,9 @@ function RecurringBillsContent() {
                 className="w-full h-full object-cover rounded-full block"
               />
             </div>
-            <div className="min-w-0">
-              <p className="text-s text-bold">{bill.name}</p>
-              <p className="md:hidden text-xs text-grey-500 mt-0.5">
-                Monthly on {day}{suffix}
-              </p>
-            </div>
+              <div className="min-w-0">
+                <p className="text-s text-bold">{bill.name}</p>
+              </div>
           </div>
         );
       },
@@ -92,7 +90,7 @@ function RecurringBillsContent() {
       key: 'dueDate',
       header: 'Monthly Date',
       align: 'right',
-      className: 'hidden md:flex items-center',
+      className: 'flex items-center',
       headerClassName: 'hidden md:block',
       cell: (bill) => {
         const day = getDayOfMonth(bill.date);
@@ -212,10 +210,10 @@ function RecurringBillsContent() {
         </div>
 
         {/* ── Main Bills list card ───────────────────────────────────────── */}
-        <div className="card flex-1 min-w-0 w-full">
+        <div className="card flex-1 w-full flex flex-col gap-4">
           {/* Controls */}
-          <div className="relative w-full z-30 flex items-center gap-4 py-4">
-            <div className="w-full sm:w-1/2">
+          <div className="relative w-full z-30 flex items-center justify-end gap-4 py-4">
+            <div className="w-full md:w-1/2">
               <SearchGuidance
                 id="bills-search"
                 placeholder="Search bills"
@@ -250,7 +248,8 @@ function RecurringBillsContent() {
             keyExtractor={(bill, i) => `${bill.name}-${i}`}
             emptyMessage="No recurring bills found."
             ariaLabel="Recurring bills list"
-            gridTemplateColumns="2fr 1fr 1fr"
+            gridTemplateColumns="1.5fr 1.5fr 1.5fr"
+            tabletGridTemplateColumns="2fr 1.5fr 1.5fr"
           />
         </div>
       </div>

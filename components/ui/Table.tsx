@@ -1,6 +1,6 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 
 /**
  * Column configuration interface for the Table component.
@@ -30,16 +30,36 @@ export interface Column<T> {
 export interface TableProps<T> {
   /** Array of column configurations */
   columns: Column<T>[];
+
   /** Array of data items to display */
   data: T[];
+
   /** Function returning a unique key for each item */
   keyExtractor: (item: T, index: number) => string | number;
+
   /** Fallback message when data is empty */
   emptyMessage?: string;
+
   /** Accessible ARIA label for screen readers */
   ariaLabel?: string;
-  /** Custom CSS grid template columns value (e.g. "2fr 1.2fr 1.2fr 1fr") */
+  /**
+   * CSS grid-template-columns value used on MOBILE screens (< 768px).
+   * Default: "1.5fr 1.5fr 1.5fr" (3 equal columns).
+   * Columns with `className: 'hidden md:flex'` are removed from the grid on mobile
+   * automatically, so the remaining columns fill the 3 tracks.
+   */
+  mobileGridTemplateColumns?: string;
+  /**
+   * CSS grid-template-columns value used on DESKTOP screens (lg+, 1024px+).
+   * Example: "1.5fr 1.5fr 1.5fr 1.5fr"
+   */
   gridTemplateColumns?: string;
+  /**
+   * CSS grid-template-columns value used on TABLET screens (md–lg, 768–1023px).
+   * Falls back to `gridTemplateColumns` if not provided.
+   * Example: "2fr 1.5fr 1.5fr 1.5fr"
+   */
+  tabletGridTemplateColumns?: string;
 
   // Pagination props
   /** Current active page number */
@@ -86,18 +106,13 @@ function renderCell<T>(col: Column<T>, item: T, index: number): ReactNode {
 
 /**
  * Table Header Sub-component
+ * Uses `.tbl-row` CSS class — the responsive grid-template-columns is applied
+ * by the scoped <style> element rendered in the parent Table component.
  */
-function TableHeader<T>({
-  columns,
-  gridTemplateColumns,
-}: {
-  columns: Column<T>[];
-  gridTemplateColumns: string;
-}) {
+function TableHeader<T>({ columns }: { columns: Column<T>[] }) {
   return (
     <div
-      className="hidden md:grid gap-4 py-8 px-4 font-semibold text-grey-500 bg-beige-100/50 border-b border-grey-100"
-      style={{ gridTemplateColumns }}
+      className="tbl-row  md:grid gap-4 py-8 px-4 font-semibold text-grey-500 bg-beige-100/50 border-b border-grey-100"
       aria-hidden="true"
     >
       {columns.map((col) => {
@@ -106,7 +121,7 @@ function TableHeader<T>({
         return (
           <div
             key={col.key}
-            className={`flex items-center ${alignClass} ${headerCustomClass} text-s h-8`}
+            className={`flex items-center ${alignClass} ${headerCustomClass} text-s h-10`}
           >
             {col.header}
           </div>
@@ -129,22 +144,28 @@ function EmptyState({ message }: { message: string }) {
 
 /**
  * Table Row Sub-component
+ * Always uses CSS grid — layout is controlled entirely by the scoped <style>
+ * element in the parent Table component.
+ *
+ * Mobile  (< 768px):    3-column grid (mobileGridTemplateColumns)
+ * Tablet  (768–1023px): wider first column (tabletGridTemplateColumns)
+ * Desktop (1024px+):    equal columns (gridTemplateColumns)
+ *
+ * Columns with `hidden md:flex` are set to display:none on mobile, which
+ * removes them from grid placement — so the visible columns fill the tracks.
  */
 function TableRow<T>({
   item,
   index,
   columns,
-  gridTemplateColumns,
 }: {
   item: T;
   index: number;
   columns: Column<T>[];
-  gridTemplateColumns: string;
 }) {
   return (
     <div
-      className="flex md:grid items-center justify-between md:justify-normal gap-3 md:gap-4 py-3 md:py-4 px-4 border-b border-grey-100 last:border-b-0 hover:bg-beige-100/30 transition-colors [content-visibility:auto]"
-      style={{ gridTemplateColumns }}
+      className="tbl-row grid items-center gap-3 md:gap-4 py-3 md:py-4 px-4 border-b border-grey-100 last:border-b-0 hover:bg-beige-100/30 transition-colors [content-visibility:auto]"
     >
       {columns.map((col) => {
         const alignClass = getAlignmentClasses(col.align);
@@ -230,8 +251,14 @@ function TablePagination({
 
 /**
  * Reusable Generic Table Component
- * Features rounded corners (rounded-lg/rounded-xl), clear column grid fraction templates,
- * row borders, and smooth responsive design.
+ *
+ * Responsive grid layout:
+ *   - Mobile  (< 768px):  `flex` row per item — columns appear side-by-side as flex items.
+ *   - Tablet  (768–1023px): CSS grid using `tabletGridTemplateColumns`.
+ *   - Desktop (1024px+):  CSS grid using `gridTemplateColumns`.
+ *
+ * The grid template is applied via a scoped <style> element (using React's useId),
+ * so different Table instances on the same page don't interfere with each other.
  */
 export default function Table<T>({
   columns,
@@ -239,21 +266,44 @@ export default function Table<T>({
   keyExtractor,
   emptyMessage = 'No items found.',
   ariaLabel = 'Data table',
-  gridTemplateColumns = '2fr 1.5fr 1.5fr ',
+  gridTemplateColumns = '1.5fr 1.5fr 1.5fr 1.5fr',
+  tabletGridTemplateColumns,
+  mobileGridTemplateColumns = '1.5fr 1.5fr 1.5fr',
   currentPage,
   totalPages,
   pageNumbers,
   onPageChange,
   className = '',
 }: TableProps<T>) {
-  return (
-    <div className={`w-full ${className}`}>
-      {/* ── Outer Card Wrapper with Rounded Corners (rounded-lg) ─────── */}
-      <div className="w-full overflow-hidden rounded-lg border border-grey-100 bg-white shadow-sm">
-        {/* Table Header (Desktop View) */}
-        <TableHeader columns={columns} gridTemplateColumns={gridTemplateColumns} />
+  // React's useId generates a unique string per component instance.
+  // We strip colons so the ID is valid as a CSS class name.
+  const uid = useId().replace(/:/g, '');
+  const scopeClass = `tbl-${uid}`;
 
-        {/* Table Rows or Empty State */}
+  // Tablet falls back to the desktop columns if no separate tablet value is given.
+  const tabletCols = tabletGridTemplateColumns ?? gridTemplateColumns;
+
+  return (
+    <div className={`w-full ${scopeClass} ${className}`}>
+      {/*
+      
+       *
+       * Columns with `hidden md:flex` have display:none on mobile, so they are
+       * excluded from grid placement — visible columns fill the 3 mobile tracks.
+       */}
+      <style>{`
+        .${scopeClass} .tbl-row { grid-template-columns: ${mobileGridTemplateColumns}; }
+        @media (min-width: 768px)  { .${scopeClass} .tbl-row { grid-template-columns: ${tabletCols}; } }
+        @media (min-width: 1024px) { .${scopeClass} .tbl-row { grid-template-columns: ${gridTemplateColumns}; } }
+      `}</style>
+
+      {/* ── Outer Card Wrapper ─────────────────────────────────────────── */}
+      <div className="w-full overflow-hidden rounded-lg border border-grey-100 bg-white shadow-sm">
+
+        {/* Header row — hidden on mobile, uses grid on tablet/desktop */}
+        <TableHeader columns={columns} />
+
+        {/* Data rows or empty state message */}
         <section aria-label={ariaLabel} aria-live="polite">
           {data.length === 0 ? (
             <EmptyState message={emptyMessage} />
@@ -264,15 +314,13 @@ export default function Table<T>({
                 item={item}
                 index={index}
                 columns={columns}
-                gridTemplateColumns={gridTemplateColumns}
-
               />
             ))
           )}
         </section>
       </div>
 
-      {/* Pagination Controls */}
+      {/* Pagination — only rendered when there is more than one page */}
       {totalPages && totalPages > 1 && onPageChange && (
         <TablePagination
           currentPage={currentPage}

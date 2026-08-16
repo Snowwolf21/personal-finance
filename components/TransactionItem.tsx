@@ -32,20 +32,8 @@ export function AvatarImage({ src, name }: { src: string; name: string }) {
     return (
       <div
         aria-hidden="true"
-        style={{
-          width: '2.5rem',
-          height: '2.5rem',
-          borderRadius: '50%',
-          background: bgColor,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          flexShrink: 0,
-          fontFamily: 'inherit',
-          fontSize: '0.7rem',
-          fontWeight: 700,
-          color: '#fff',
-        }}
+        className="w-6 h-6 md:w-8 md:h-8 rounded-full flex items-center justify-center shrink-0 text-[0.7rem] font-bold text-white"
+        style={{ background: bgColor }}
       >
         {initials}
       </div>
@@ -59,14 +47,7 @@ export function AvatarImage({ src, name }: { src: string; name: string }) {
       width={40}
       height={40}
       onError={() => setFailed(true)}
-      style={{
-        width: '2.5rem',
-        height: '2.5rem',
-        borderRadius: '50%',
-        objectFit: 'cover',
-        flexShrink: 0,
-        display: 'block',
-      }}
+      className="w-6 h-6 md:w-8 md:h-8 rounded-full object-cover shrink-0 block"
     />
   );
 }

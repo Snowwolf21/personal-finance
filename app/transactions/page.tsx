@@ -3,7 +3,7 @@
 import { useEffect, useState, useMemo, Suspense } from 'react';
 import type { SortOption, CategoryFilter, Transaction } from '@/lib/types';
 import { ALL_CATEGORIES, SORT_OPTIONS } from '@/lib/types';
-import { sortTransactions, formatCurrency, formatDate, getAvatarUrl } from '@/lib/utils';
+import { sortTransactions, formatCurrency, formatDate, formatShortDate, getAvatarUrl } from '@/lib/utils';
 import { AvatarImage } from '@/components/TransactionItem';
 import Select from '@/components/ui/Select';
 import SearchGuidance from '@/components/ui/SearchGuidance';
@@ -86,9 +86,9 @@ function TransactionsPageContent() {
     <div className="w-full flex flex-col gap-6  ">
       <h1 className="page-title mb-0">Transactions</h1>
 
-      <div className="card ">
+      <div className="card flex flex-col gap-4">
         {/* Controls */}
-        <div className="relative w-full z-30 flex flex-col justify-between md:flex-row md:items-center md:justify-between gap-4 mb-8 md:mb-4">
+        <div className="relative w-full z-30 flex flex-col justify-end md:flex-row md:items-center gap-4">
           {/* Search updates URL */}
           <div className="w-full md:w-1/2">
             <SearchGuidance
@@ -136,42 +136,72 @@ function TransactionsPageContent() {
         </div>
 
         {/* ── Reusable Table Component with Rounded Corners & Row Fractions ───── */}
+        {/* ── Transactions Table ──────────────────────────────────────── */}
+        {/*
+         * gridTemplateColumns      → desktop layout (lg+, 1024px+): equal columns
+         * tabletGridTemplateColumns → tablet layout (md, 768–1023px): recipient wider
+         */}
         <Table<Transaction>
-          gridTemplateColumns="2fr 1.5fr 1.5fr 1fr"
+          gridTemplateColumns="1.5fr 1.5fr 1.5fr 1.5fr"
+          tabletGridTemplateColumns="2fr 1.5fr 1.5fr 1.5fr"
           columns={[
+
+            // ── Column 1: Recipient / Sender ─────────────────────────────
+            // Shows avatar + name on ALL screen sizes.
+            // Date and amount are their own grid columns on every screen.
+            // Category is the only column hidden on mobile (keeps 3 tracks).
             {
               key: 'recipient',
               header: 'Recipient / Sender',
+              align: 'left',
               cell: (tx) => (
-                <div className="flex items-center gap-4 ml-4">
+                <div className="flex items-center gap-3 w-full">
+                  {/* Circular avatar (or coloured initials if image fails) */}
                   <AvatarImage src={getAvatarUrl(tx.avatar)} name={tx.name} />
                   <div className="min-w-0">
                     <p className="font-bold text-grey-900 truncate">{tx.name}</p>
-                    <p className="md:hidden text-xs text-grey-500 mt-0.5">
-                      {tx.category} • {formatDate(tx.date)}
-                    </p>
                   </div>
                 </div>
               ),
             },
+
+            // ── Column 2: Category ───────────────────────────────────────
+            // Hidden on mobile so the grid has exactly 3 tracks:
+            // Recipient | Date | Amount.
+            // Visible (flex) on tablet and desktop.
             {
               key: 'category',
               header: 'Category',
-              align: 'right',
-              className: 'hidden md:flex  text-grey-500',
+              align: 'center',
+              className: 'hidden md:flex text-grey-500',
               cell: (tx) => <span>{tx.category}</span>,
             },
+
+            // ── Column 3: Transaction Date ───────────────────────────────
+            // Visible on ALL screens.
+            // Mobile shows DD/MM/YYYY; tablet/desktop show the long format.
             {
               key: 'date',
               header: 'Transaction Date',
-              align: 'right',
-              className: 'hidden md:flex text-grey-500',
-              cell: (tx) => <span>{formatDate(tx.date)}</span>,
+              align: 'center',
+              className: 'flex text-grey-500',
+              cell: (tx) => (
+                <>
+                  {/* Short format on mobile */}
+                  <span className="md:hidden text-xs">{formatShortDate(tx.date)}</span>
+                  {/* Long format on tablet/desktop */}
+                  <span className="hidden md:inline">{formatDate(tx.date)}</span>
+                </>
+              ),
             },
+
+            // ── Column 4: Amount ─────────────────────────────────────────
+            // Visible on ALL screens.
+            // Green for incoming (+), dark grey for outgoing (-).
             {
               key: 'amount',
               header: 'Amount',
-              align: 'right',
+              align: 'center',
               className: 'flex',
               cell: (tx) => {
                 const isPositive = tx.amount >= 0;
@@ -186,6 +216,7 @@ function TransactionsPageContent() {
                 );
               },
             },
+
           ]}
           data={paginated}
           keyExtractor={(tx, i) => `${tx.name}-${tx.date}-${i}`}
@@ -195,7 +226,6 @@ function TransactionsPageContent() {
           totalPages={totalPages}
           pageNumbers={pageNumbers}
           onPageChange={(p) => setParam('page', String(p))}
-          
         />
       </div>
     </div>
