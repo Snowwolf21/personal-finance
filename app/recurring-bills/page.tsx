@@ -107,7 +107,7 @@ function RecurringBillsContent() {
     {
       key: 'amount',
       header: 'Amount',
-      headerClassName: 'text-xs md:text-m text-bold',
+      headerClassName: 'text-xs md:text-sm text-bold',
       align: 'center',
       cell: (bill) => {
         const paid = isRecurringPaid(bill.date, latestDate);
@@ -116,8 +116,9 @@ function RecurringBillsContent() {
         return (
           <div className="flex flex-col md:flex-row items-end gap-1 text-right shrink-0 pr-4">
             <p
-              className="text-xs md:text-sm text-bold"
-              style={{ color: soon ? 'var(--red)' : 'var(--grey-900)' }}
+              className={`text-xs md:text-md text-bold ${
+                soon ? 'text-red' : 'text-grey-900'
+              }`}
             >
               {formatCurrency(bill.amount)}
             </p>

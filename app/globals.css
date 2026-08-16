@@ -222,6 +222,24 @@ ol {
   }
 }
 
+/* ── Table Responsive Grid Custom Variables ────────────────────────────────── */
+.tbl-container .tbl-row {
+  grid-template-columns: var(--cols-mobile, 1.5fr 1.5fr 1.5fr);
+}
+
+@media (min-width: 768px) {
+  .tbl-container .tbl-row {
+    grid-template-columns: var(--cols-tablet, var(--cols-mobile, 1.5fr 1.5fr 1.5fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .tbl-container .tbl-row {
+    grid-template-columns: var(--cols-desktop, var(--cols-tablet, 1.5fr 1.5fr 1.5fr));
+  }
+}
+
+
 .btn {
   transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -250,7 +268,7 @@ ol {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.875rem 1.5rem;
+  padding: 0.875rem 1.25rem;
   border-radius: var(--border-radius-sm);
   font-size: var(--fs-s);
   font-weight: var(--fw-bold);

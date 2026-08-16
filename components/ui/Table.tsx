@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, type ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 
 /**
  * Column configuration interface for the Table component.
@@ -275,28 +275,18 @@ export default function Table<T>({
   onPageChange,
   className = '',
 }: TableProps<T>) {
-  // React's useId generates a unique string per component instance.
-  // We strip colons so the ID is valid as a CSS class name.
-  const uid = useId().replace(/:/g, '');
-  const scopeClass = `tbl-${uid}`;
-
-  // Tablet falls back to the desktop columns if no separate tablet value is given.
+  // Tablet falls back to desktop columns if not specified
   const tabletCols = tabletGridTemplateColumns ?? gridTemplateColumns;
 
-  return (
-    <div className={`w-full ${scopeClass} ${className} `}>
-      {/*
-      
-       *
-       * Columns with `hidden md:flex` have display:none on mobile, so they are
-       * excluded from grid placement — visible columns fill the 3 mobile tracks.
-       */}
-      <style>{`
-        .${scopeClass} .tbl-row { grid-template-columns: ${mobileGridTemplateColumns}; }
-        @media (min-width: 768px)  { .${scopeClass} .tbl-row { grid-template-columns: ${tabletCols}; } }
-        @media (min-width: 1024px) { .${scopeClass} .tbl-row { grid-template-columns: ${gridTemplateColumns}; } }
-      `}</style>
+  // Pass grid column definitions to CSS via custom properties
+  const styleVars: CSSProperties & Record<string, string> = {
+    '--cols-mobile': mobileGridTemplateColumns,
+    '--cols-tablet': tabletCols,
+    '--cols-desktop': gridTemplateColumns,
+  };
 
+  return (
+    <div className={`tbl-container w-full ${className}`} style={styleVars}>
       {/* ── Outer Card Wrapper ─────────────────────────────────────────── */}
       <div className="w-full overflow-hidden rounded-lg border border-grey-100 bg-white shadow-sm">
 
