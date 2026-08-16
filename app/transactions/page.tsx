@@ -90,7 +90,7 @@ function TransactionsPageContent() {
         {/* Controls */}
         <div className="relative w-full z-30 flex flex-col justify-end md:flex-row md:items-center gap-4">
           {/* Search updates URL */}
-          <div className="w-full md:w-1/2">
+          <div className="w-full md:w-1/2 lg:w-1/3">
             <SearchGuidance
               id="tx-search"
               placeholder="Search transaction"
@@ -147,15 +147,20 @@ function TransactionsPageContent() {
           columns={[
 
             // ── Column 1: Recipient / Sender ─────────────────────────────
-            // Shows avatar + name on ALL screen sizes.
+            // Shows avatar and name on all view port.
             // Date and amount are their own grid columns on every screen.
             // Category is the only column hidden on mobile (keeps 3 tracks).
             {
               key: 'recipient',
-              header: 'Recipient / Sender',
-              align: 'left',
+              header: (
+                <>
+                  <span className="md:hidden">Recipient</span>
+                  <span className="hidden md:inline">Recipient / Sender</span>
+                </>
+              ),
+              align: 'center',
               cell: (tx) => (
-                <div className="flex items-center gap-3 w-full">
+                <div className="flex items-center  gap-1 md:gap-4 w-full">
                   {/* Circular avatar (or coloured initials if image fails) */}
                   <AvatarImage src={getAvatarUrl(tx.avatar)} name={tx.name} />
                   <div className="min-w-0">
@@ -182,13 +187,18 @@ function TransactionsPageContent() {
             // Mobile shows DD/MM/YYYY; tablet/desktop show the long format.
             {
               key: 'date',
-              header: 'Transaction Date',
-              align: 'center',
+              header: (
+                <>
+                  <span className="md:hidden">Date</span>
+                  <span className="hidden md:inline">Transaction Date</span>
+                </>
+              ),
+              align: 'right',
               className: 'flex text-grey-500',
               cell: (tx) => (
                 <>
                   {/* Short format on mobile */}
-                  <span className="md:hidden text-xs">{formatShortDate(tx.date)}</span>
+                  <span className="md:hidden text-xs ">{formatShortDate(tx.date)}</span>
                   {/* Long format on tablet/desktop */}
                   <span className="hidden md:inline">{formatDate(tx.date)}</span>
                 </>

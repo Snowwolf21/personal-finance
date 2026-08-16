@@ -112,7 +112,7 @@ function renderCell<T>(col: Column<T>, item: T, index: number): ReactNode {
 function TableHeader<T>({ columns }: { columns: Column<T>[] }) {
   return (
     <div
-      className="tbl-row  md:grid gap-4 py-8 px-4 font-semibold text-grey-500 bg-beige-100/50 border-b border-grey-100"
+      className="tbl-row grid gap-3 md:gap-4 py-3 md:py-4 px-4 font-semibold text-grey-500 bg-beige-100 border-b border-grey-100"
       aria-hidden="true"
     >
       {columns.map((col) => {
@@ -121,7 +121,7 @@ function TableHeader<T>({ columns }: { columns: Column<T>[] }) {
         return (
           <div
             key={col.key}
-            className={`flex items-center ${alignClass} ${headerCustomClass} text-s h-10`}
+            className={`flex items-center ${alignClass} ${headerCustomClass}  md:text-s lg:text-m h-10`}
           >
             {col.header}
           </div>
@@ -165,7 +165,7 @@ function TableRow<T>({
 }) {
   return (
     <div
-      className="tbl-row grid items-center gap-3 md:gap-4 py-3 md:py-4 px-4 border-b border-grey-100 last:border-b-0 hover:bg-beige-100/30 transition-colors [content-visibility:auto]"
+      className="tbl-row  grid items-center gap-3 md:gap-4 py-3 md:py-4 border-b border-grey-100 last:border-b-0 hover:bg-beige-100/30 transition-colors [content-visibility:auto]"
     >
       {columns.map((col) => {
         const alignClass = getAlignmentClasses(col.align);
@@ -268,7 +268,7 @@ export default function Table<T>({
   ariaLabel = 'Data table',
   gridTemplateColumns = '1.5fr 1.5fr 1.5fr 1.5fr',
   tabletGridTemplateColumns,
-  mobileGridTemplateColumns = '1.5fr 1.5fr 1.5fr',
+  mobileGridTemplateColumns = '2fr 1.5fr 1.5fr',
   currentPage,
   totalPages,
   pageNumbers,
@@ -284,7 +284,7 @@ export default function Table<T>({
   const tabletCols = tabletGridTemplateColumns ?? gridTemplateColumns;
 
   return (
-    <div className={`w-full ${scopeClass} ${className}`}>
+    <div className={`w-full ${scopeClass} ${className} `}>
       {/*
       
        *

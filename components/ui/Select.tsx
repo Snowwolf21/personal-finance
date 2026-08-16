@@ -28,7 +28,7 @@ export default function Select({
       <div className="relative w-full">
         <select
           id={id}
-          className={`form-input w-full  border-beige-500 appearance-none cursor-pointer text-xs sm:text-s py-2.5 px-3 pr-8 truncate focus:border-grey-900 ${className}`}
+          className={`form-input w-full  border-beige-500 appearance-none cursor-pointer text-xs sm:text-s py-2.5 px-3 pr-8 truncate focus:border-grey-900  ${className}`}
           {...props}
         >
           {options.map((opt) => (

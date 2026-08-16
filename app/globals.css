@@ -279,6 +279,7 @@ ol {
 }
 .btn-secondary:hover {
   border-color: var(--grey-900);
+  background: var(--grey-100);
 }
 
 .btn-tertiary {
@@ -330,7 +331,10 @@ select.form-input {
   padding: 0.5rem 2.25rem 0.5rem 1rem;
   appearance: none;
 }
-
+select.form-input:hover {
+  background: var(--beige-100);
+  transition: cubic-bezier(0.165, 0.84, 0.44, 1);
+}
 #tx-search-guidance, #bills-search-guidance {
   padding: 0.75rem;
 }

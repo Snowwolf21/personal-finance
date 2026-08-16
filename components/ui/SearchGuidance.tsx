@@ -240,7 +240,7 @@ export default function SearchGuidance({
                   <button
                     key={term}
                     type="button"
-                    className="px-3 py-1.5 rounded-full bg-beige-100 text-grey-900 text-xs font-medium hover:bg-grey-900 hover:text-white transition-colors border border-transparent"
+                    className="px-3 py-1.5 rounded-full bg-beige-100 text-grey-900 text-xs font-medium hover:underline hover:text-grey-600 transition-colors border border-transparent"
                     onClick={() => handleSelectSearch(term)}
                   >
                     {term}
@@ -272,7 +272,7 @@ export default function SearchGuidance({
                   <button
                     key={term}
                     type="button"
-                    className="px-3 py-1.5 rounded-full bg-grey-100 border border-grey-100 text-grey-900 text-xs font-medium hover:bg-green hover:text-grey-400 transition-colors"
+                    className="px-3 py-1.5 rounded-full bg-grey-100 border border-grey-100 text-grey-900 text-xs font-medium hover:underline hover:text-grey-600 transition-colors"
                     onClick={() => handleSelectSearch(term)}
                   >
                     {term}
