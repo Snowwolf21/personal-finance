@@ -10,6 +10,7 @@
     "test": "npx tsx --test lib/utils.test.ts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "@tailwindcss/postcss": "^4.3.3",
     "next": "^16.5.0",
     "postcss": "^8.5.26",
