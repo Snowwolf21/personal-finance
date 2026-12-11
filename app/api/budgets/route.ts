@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { db, getUserId } from '@/lib/server/db';
+import { BudgetCreate, parseBody } from '@/lib/server/schemas';
 
 export async function GET() {
   const userId = await getUserId();
@@ -10,15 +11,12 @@ export async function GET() {
 
 export async function POST(req: Request) {
   const userId = await getUserId();
-  const body = await req.json();
+  const parsed = await parseBody(req, BudgetCreate);
+  if (parsed.error) return parsed.error;
+
   const { data, error } = await db
     .from('budgets')
-    .insert({
-      user_id: userId,
-      category: body.category,
-      maximum_cents: body.maximum_cents,
-      theme: body.theme,
-    })
+    .insert({ user_id: userId, ...parsed.data })
     .select()
     .single();
   if (error) return NextResponse.json({ error: error.message }, { status: 400 });
