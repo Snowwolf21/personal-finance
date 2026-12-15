@@ -77,9 +77,6 @@ export default function OverviewPage() {
         <div className="card relative overflow-hidden border-l-4 border-l-green">
           <div className="flex items-center justify-between mb-3">
             <p className="text-sm font-medium text-grey-500">Income</p>
-            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-green/10 text-green">
-              +4.8%
-            </span>
           </div>
           <p className="text-base md:text-xl font-bold text-grey-900">{formatCurrency(balance.income)}</p>
         </div>
@@ -87,9 +84,6 @@ export default function OverviewPage() {
         <div className="card relative overflow-hidden border-l-4 border-l-red">
           <div className="flex items-center justify-between mb-3">
             <p className="text-sm font-medium text-grey-500">Expenses</p>
-            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-red/10 text-red">
-              -1.2%
-            </span>
           </div>
           <p className="text-base md:text-xl font-bold text-grey-900">{formatCurrency(balance.expenses)}</p>
         </div>

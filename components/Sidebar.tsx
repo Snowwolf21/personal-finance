@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { signOutIcon, useSignOut } from '@/components/useSignOut';
 
 const NAV_ITEMS = [
   {
@@ -88,6 +89,7 @@ const NAV_ITEMS = [
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const { signOut, signingOut } = useSignOut();
 
   return (
     <aside
@@ -154,6 +156,24 @@ export default function Sidebar() {
         </ul>
       </nav>
      </div>
+
+      {/* ── Sign out (pinned to the bottom; the global reset strips margins) ── */}
+      <button
+        type="button"
+        onClick={signOut}
+        disabled={signingOut}
+        aria-label="Sign out"
+        className="group absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center justify-center w-12 h-12 rounded-xl text-grey-300 transition-all duration-200 hover:text-white hover:bg-white/10 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
+        <span className="shrink-0 flex items-center justify-center w-6 h-6">{signOutIcon(24)}</span>
+        <span
+          role="tooltip"
+          className="absolute left-full top-1/2 -translate-y-1/2 ml-3.5 px-3.5 py-1.5 bg-grey-900 text-white text-sm font-semibold rounded-lg shadow-xl whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-all duration-200 z-50 flex items-center border border-white/10"
+        >
+          {signingOut ? 'Signing out…' : 'Sign out'}
+          <span className="absolute right-full top-1/2 -translate-y-1/2 border-4 border-transparent border-r-grey-900" />
+        </span>
+      </button>
     </aside>
   );
 }

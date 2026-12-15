@@ -1,22 +1,10 @@
 import { create } from 'zustand';
 import type { AppData, Budget, Pot } from '@/lib/types';
-import {
-  loadData,
-  addBudget as addBudgetApi,
-  updateBudget as updateBudgetApi,
-  deleteBudget as deleteBudgetApi,
-  addPot as addPotApi,
-  updatePot as updatePotApi,
-  deletePot as deletePotApi,
-  depositToPot as depositToPotApi,
-  withdrawFromPot as withdrawFromPotApi,
-} from '@/lib/data';
+import { api } from '@/lib/api';
 
 interface FinanceStore {
   data: AppData | null;
   loading: boolean;
-
-  // Actions
   initData: () => Promise<void>;
   addBudget: (budget: Budget) => void;
   updateBudget: (category: string, updates: Partial<Budget>) => void;
@@ -28,68 +16,72 @@ interface FinanceStore {
   withdrawFromPot: (name: string, amount: number) => void;
 }
 
-export const useFinanceStore = create<FinanceStore>((set, get) => ({
-  data: null,
-  loading: true,
+// Finds a record's id by its name or category
+function idOf(list: any[] | undefined, key: string, value: string): string {
+  const item = list?.find((x) => x[key] === value);
+  if (!item?.id) throw new Error(`No id for ${value}`);
+  return item.id;
+}
 
-  initData: async () => {
-    if (get().data) {
-      set({ loading: false });
-      return;
-    }
-    try {
-      const loaded = await loadData();
-      set({ data: loaded, loading: false });
-    } catch {
-      set({ loading: false });
-    }
-  },
+export const useFinanceStore = create<FinanceStore>((set, get) => {
+  // Clears the store and loads fresh data from the server
+  const reload = async () => {
+    set({ data: null });
+    await get().initData();
+  };
+  const potId = (name: string) => idOf(get().data?.pots, 'name', name);
+  const budgetId = (category: string) => idOf(get().data?.budgets, 'category', category);
 
-  addBudget: (budget) => {
-    const { data } = get();
-    if (!data) return;
-    set({ data: addBudgetApi(data, budget) });
-  },
+  return {
+    data: null,
+    loading: true,
 
-  updateBudget: (category, updates) => {
-    const { data } = get();
-    if (!data) return;
-    set({ data: updateBudgetApi(data, category, updates) });
-  },
+    // Loads from your API instead of localStorage
+    initData: async () => {
+      if (get().data) { set({ loading: false }); return; }
+      try {
+        const [tx, budgets, pots]: any[] = await Promise.all([
+          api.transactions(), api.budgets(), api.pots(),
+        ]);
 
-  deleteBudget: (category) => {
-    const { data } = get();
-    if (!data) return;
-    set({ data: deleteBudgetApi(data, category) });
-  },
+        // API uses cents and occurred_at; the UI expects dollars and date
+        const all = tx.map((t: any) => ({
+          ...t,
+          amount: t.amount_cents / 100,
+          date: t.occurred_at,
+          avatar: t.avatar ?? '',
+        }));
 
-  addPot: (pot) => {
-    const { data } = get();
-    if (!data) return;
-    set({ data: addPotApi(data, pot) });
-  },
+        // Opening balance counts toward the balance but is hidden from the list
+        const current = all.reduce((s: number, t: any) => s + t.amount, 0);
+        const transactions = all.filter((t: any) => t.name !== 'Opening balance');
+        const income = transactions.filter((t: any) => t.amount > 0).reduce((s: number, t: any) => s + t.amount, 0);
+        const expenses = transactions.filter((t: any) => t.amount < 0).reduce((s: number, t: any) => s - t.amount, 0);
 
-  updatePot: (name, updates) => {
-    const { data } = get();
-    if (!data) return;
-    set({ data: updatePotApi(data, name, updates) });
-  },
+        set({
+          data: {
+            balance: { current, income, expenses },
+            transactions,
+            budgets: budgets.map((b: any) => ({ ...b, maximum: b.maximum_cents / 100 })),
+            pots: pots.map((p: any) => ({ ...p, target: p.target_cents / 100, total: p.total_cents / 100 })),
+          },
+          loading: false,
+        });
+      } catch (e) {
+        console.error(e);
+        set({ loading: false });
+      }
+    },
 
-  deletePot: (name) => {
-    const { data } = get();
-    if (!data) return;
-    set({ data: deletePotApi(data, name) });
-  },
+    // Every save: call the API, then reload from the server
+    addBudget: async (b) => { try { await api.addBudget(b); await reload(); } catch (e) { console.error(e); } },
+    updateBudget: async (category, u) => { try { await api.updateBudget(budgetId(category), u); await reload(); } catch (e) { console.error(e); } },
+    deleteBudget: async (category) => { try { await api.deleteBudget(budgetId(category)); await reload(); } catch (e) { console.error(e); } },
 
-  depositToPot: (name, amount) => {
-    const { data } = get();
-    if (!data) return;
-    set({ data: depositToPotApi(data, name, amount) });
-  },
-
-  withdrawFromPot: (name, amount) => {
-    const { data } = get();
-    if (!data) return;
-    set({ data: withdrawFromPotApi(data, name, amount) });
-  },
-}));
+    addPot: async (p) => { try { await api.addPot(p); await reload(); } catch (e) { console.error(e); } },
+    updatePot: async (name, u) => { try { await api.updatePot(potId(name), u); await reload(); } catch (e) { console.error(e); } },
+    deletePot: async (name) => { try { await api.deletePot(potId(name)); await reload(); } catch (e) { console.error(e); } },
+    depositToPot: async (name, amt) => { try { await api.movePot(potId(name), amt); await reload(); } catch (e) { console.error(e); } },
+    withdrawFromPot: async (name, amt) => { try { await api.movePot(potId(name), -amt); await reload(); } catch (e) { console.error(e); } },
+  };
+});

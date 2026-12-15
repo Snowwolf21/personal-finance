@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { signOutIcon, useSignOut } from '@/components/useSignOut';
 
 const NAV_ITEMS = [
   {
@@ -53,6 +54,7 @@ const NAV_ITEMS = [
 
 export default function MobileNav() {
   const pathname = usePathname();
+  const { signOut, signingOut } = useSignOut();
 
   return (
     <nav
@@ -85,6 +87,19 @@ export default function MobileNav() {
             </li>
           );
         })}
+        <li className="flex-1">
+          <button
+            type="button"
+            onClick={signOut}
+            disabled={signingOut}
+            className="flex w-full flex-col items-center justify-center gap-1 rounded-t-lg text-grey-300 transition-colors hover:text-white disabled:opacity-60"
+          >
+            <span className="flex items-center justify-center">{signOutIcon(22)}</span>
+            <span className="text-[0.625rem] font-bold leading-none">
+              {signingOut ? 'Signing out…' : 'Sign out'}
+            </span>
+          </button>
+        </li>
       </ul>
     </nav>
   );
