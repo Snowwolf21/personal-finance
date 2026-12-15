@@ -9,11 +9,162 @@ import Select from '@/components/ui/Select';
 import SearchGuidance from '@/components/ui/SearchGuidance';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import Table from '@/components/ui/Table';
+import Modal from '@/components/ui/Modal';
+import Input from '@/components/ui/Input';
 import { useFinanceStore } from '@/store/useFinanceStore';
 import { useUrlState } from '@/hooks/useUrlState';
 
 const DEFAULT_PAGE_SIZE = 7;
 const MOBILE_PAGE_SIZE = 10;
+
+const TX_CATEGORIES = ALL_CATEGORIES.filter((c) => c !== 'All Transactions');
+
+// Today's date in the user's time zone, as YYYY-MM-DD
+const today = () => new Date().toLocaleDateString('en-CA');
+
+type Direction = 'out' | 'in';
+
+// Form for recording a new transaction, shown in a modal.
+function AddTransactionModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
+  const addTransaction = useFinanceStore((s) => s.addTransaction);
+  const [direction, setDirection] = useState<Direction>('out');
+  const [name, setName] = useState('');
+  const [amount, setAmount] = useState('');
+  const [category, setCategory] = useState<string>('General');
+  const [date, setDate] = useState(today);
+  const [recurring, setRecurring] = useState(false);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [saving, setSaving] = useState(false);
+
+  function reset() {
+    setDirection('out');
+    setName('');
+    setAmount('');
+    setCategory('General');
+    setDate(today());
+    setRecurring(false);
+    setErrors({});
+  }
+
+  function close() {
+    reset();
+    onClose();
+  }
+
+  async function handleSave() {
+    const errs: Record<string, string> = {};
+    const value = Number(amount);
+    if (!name.trim()) errs.name = 'Enter who the money went to or came from.';
+    if (!amount || isNaN(value) || value <= 0) errs.amount = 'Enter an amount greater than 0.';
+    else if (value > 1_000_000) errs.amount = 'Enter an amount up to $1,000,000.';
+    if (!date) errs.date = 'Choose a date.';
+    setErrors(errs);
+    if (Object.keys(errs).length) return;
+
+    setSaving(true);
+    try {
+      await addTransaction({
+        name: name.trim(),
+        category,
+        amount: direction === 'in' ? value : -value,
+        date,
+        recurring,
+      });
+      close();
+    } catch (e) {
+      console.error(e);
+      setErrors({ form: 'Couldn’t save the transaction. Check your connection and try again.' });
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <Modal
+      isOpen={isOpen}
+      onClose={close}
+      title="Add Transaction"
+      description="Record money you spent or received. It updates your balance, budgets and bills."
+    >
+      <div className="flex flex-col gap-4">
+        <Select
+          id="new-tx-direction"
+          label="Type"
+          value={direction}
+          onChange={(e) => setDirection(e.target.value as Direction)}
+          options={[
+            { value: 'out', label: 'Money out (spending)' },
+            { value: 'in', label: 'Money in (income)' },
+          ]}
+        />
+
+        <Input
+          id="new-tx-name"
+          label={direction === 'in' ? 'Received from' : 'Paid to'}
+          value={name}
+          maxLength={40}
+          onChange={(e) => setName(e.target.value)}
+          error={errors.name}
+          placeholder={direction === 'in' ? 'e.g. Employer' : 'e.g. Fresh Harvest Market'}
+        />
+
+        <Input
+          id="new-tx-amount"
+          label="Amount"
+          type="number"
+          min="0"
+          step="0.01"
+          prefix="$"
+          value={amount}
+          onChange={(e) => setAmount(e.target.value)}
+          error={errors.amount}
+          placeholder="e.g. 25.00"
+        />
+
+        <Select
+          id="new-tx-category"
+          label="Category"
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+          options={TX_CATEGORIES.map((c) => ({ value: c, label: c }))}
+        />
+
+        <Input
+          id="new-tx-date"
+          label="Date"
+          type="date"
+          value={date}
+          onChange={(e) => setDate(e.target.value)}
+          error={errors.date}
+        />
+
+        <label htmlFor="new-tx-recurring" className="flex items-center gap-3 text-s text-grey-900 cursor-pointer">
+          <input
+            id="new-tx-recurring"
+            type="checkbox"
+            checked={recurring}
+            onChange={(e) => setRecurring(e.target.checked)}
+            className="h-4 w-4 accent-grey-900"
+          />
+          Repeats every month (shows in Recurring Bills)
+        </label>
+
+        {errors.form && <p className="form-error" role="alert">{errors.form}</p>}
+
+        <div className="modal-actions">
+          <button
+            type="button"
+            className="btn btn-primary btn-full"
+            onClick={handleSave}
+            disabled={saving}
+          >
+            {saving ? 'Adding…' : 'Add Transaction'}
+          </button>
+        </div>
+      </div>
+    </Modal>
+  );
+}
 
 function TransactionsPageContent() {
   const { data, loading, initData } = useFinanceStore();
@@ -30,6 +181,7 @@ function TransactionsPageContent() {
   const page = Number(getParam('page', '1'));
 
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
+  const [addOpen, setAddOpen] = useState(false);
 
   useEffect(() => {
     const handleResize = () => {
@@ -84,7 +236,19 @@ function TransactionsPageContent() {
 
   return (
     <div className="w-full flex flex-col gap-6  ">
-      <h1 className="page-title mb-0">Transactions</h1>
+      <div className="flex items-center justify-between gap-4">
+        <h1 className="page-title" style={{ marginBottom: 0 }}>Transactions</h1>
+        <button
+          id="add-transaction-btn"
+          type="button"
+          className="btn btn-primary"
+          onClick={() => setAddOpen(true)}
+        >
+          + Add Transaction
+        </button>
+      </div>
+
+      <AddTransactionModal isOpen={addOpen} onClose={() => setAddOpen(false)} />
 
       <div className="card flex flex-col gap-4">
         {/* Controls */}
@@ -230,7 +394,11 @@ function TransactionsPageContent() {
           ]}
           data={paginated}
           keyExtractor={(tx, i) => `${tx.name}-${tx.date}-${i}`}
-          emptyMessage="No transactions found."
+          emptyMessage={
+            data.transactions.length === 0
+              ? 'No transactions yet. Use “Add Transaction” to record your first one.'
+              : 'No transactions match your search.'
+          }
           ariaLabel="Transaction list"
           currentPage={currentPage}
           totalPages={totalPages}

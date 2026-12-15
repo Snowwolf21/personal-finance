@@ -14,6 +14,16 @@ export const api = {
   budgets: () => req('/api/budgets'),
   pots: () => req('/api/pots'),
 
+  // amount is signed: positive = money in, negative = money out. date is YYYY-MM-DD.
+  addTransaction: (t: { name: string; category: string; amount: number; date: string; recurring: boolean }) =>
+    req('/api/transactions', 'POST', {
+      name: t.name,
+      category: t.category,
+      amount_cents: cents(t.amount),
+      occurred_at: t.date,
+      recurring: t.recurring,
+    }),
+
   addBudget: (b: any) => req('/api/budgets', 'POST', { category: b.category, maximum_cents: cents(b.maximum), theme: b.theme }),
   updateBudget: (id: string, u: any) => req(`/api/budgets/${id}`, 'PATCH', {
     ...(u.category && { category: u.category }),

@@ -6,6 +6,8 @@ interface FinanceStore {
   data: AppData | null;
   loading: boolean;
   initData: () => Promise<void>;
+  // Throws on failure so the form can show the error
+  addTransaction: (t: { name: string; category: string; amount: number; date: string; recurring: boolean }) => Promise<void>;
   addBudget: (budget: Budget) => void;
   updateBudget: (category: string, updates: Partial<Budget>) => void;
   deleteBudget: (category: string) => void;
@@ -74,6 +76,7 @@ export const useFinanceStore = create<FinanceStore>((set, get) => {
     },
 
     // Every save: call the API, then reload from the server
+    addTransaction: async (t) => { await api.addTransaction(t); await reload(); },
     addBudget: async (b) => { try { await api.addBudget(b); await reload(); } catch (e) { console.error(e); } },
     updateBudget: async (category, u) => { try { await api.updateBudget(budgetId(category), u); await reload(); } catch (e) { console.error(e); } },
     deleteBudget: async (category) => { try { await api.deleteBudget(budgetId(category)); await reload(); } catch (e) { console.error(e); } },

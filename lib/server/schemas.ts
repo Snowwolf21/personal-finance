@@ -22,6 +22,19 @@ export const PotCreate = z.object({
 });
 export const PotUpdate = PotCreate.partial();
 
+export const TransactionCreate = z.object({
+  name: z.string().trim().min(1).max(40),
+  category: z.enum(categories),
+  // Positive = money in, negative = money out
+  amount_cents: z
+    .number()
+    .int()
+    .refine((n) => n !== 0, 'must not be zero')
+    .refine((n) => Math.abs(n) <= 100_000_000, 'must be at most $1,000,000'),
+  occurred_at: z.iso.date(), // YYYY-MM-DD
+  recurring: z.boolean().default(false),
+});
+
 export const PotMove = z.object({
   amount_cents: z.number().int().refine((n) => n !== 0, 'must not be zero'),
 });
